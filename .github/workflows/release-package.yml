@@ -1,0 +1,28 @@
+name: TalentBridge deploy package
+on:
+  push:
+    branches: [vylino/release-package]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: showcase
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: npm run build
+      - run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          node smoke.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TalentBridge-Netlify-ready
+          path: showcase/dist/
+          retention-days: 30
