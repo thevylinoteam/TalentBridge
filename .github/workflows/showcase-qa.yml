@@ -20,3 +20,4 @@ jobs:
       - run: node --check public/app.js
       - run: npm run build
       - run: test -f dist/index.html && test -f dist/_redirects && test -f dist/_headers && test -f dist/LICENSE.txt
+      - run: test -f dist/jobs/index.html && test -f dist/login/index.html && test -f dist/jobs/j1/index.html && cmp public/app.js ../public/talentbridge/app.js && cmp public/style.css ../public/talentbridge/style.css && cmp public/model.js ../public/talentbridge/model.js

@@ -1,3 +1,3 @@
-# TalentBridge Netlify showcase
+# TalentBridge showcase
 
-Independent static browser-only demo. All jobs and companies are fictional; no actual applications, email, database, CV upload or production authentication. Candidate can apply once and track status; employer can create/edit/close/reopen owned listings and change applicant stage. Original Next/Prisma application remains at repository root. Netlify base showcase, publish dist, npm run build. MIT licence retained. Browser and deployed smoke tests pending.
+Netlify static build: base `showcase`, command `npm run build`, publish `dist`. Direct route HTML for jobs, login, companies, dashboard and seeded job details, with SPA fallback for new records. If a deployment still uses the root Next.js build, Next rewrites serve the identical static demo from `public/talentbridge/`; original backend routes remain available by explicitly setting `TALENTBRIDGE_LIVE_BACKEND=true` and configuring production services. Keep copies synchronized (CI checks). Both public demo accounts and passwords displayed on login. No real jobs, applications, email or CVs. MIT licence retained. Verify deployment in a fresh browser.
