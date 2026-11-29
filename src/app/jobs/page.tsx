@@ -118,11 +118,15 @@ function JobsContent() {
     try {
       const res = await fetch(`/api/jobs?${params.toString()}`);
       const data = await res.json();
+      if (!res.ok || !Array.isArray(data.jobs)) throw new Error('Job listing unavailable');
       setJobs(data.jobs);
-      setTotalPages(data.totalPages);
-      setTotalJobs(data.total);
+      setTotalPages(Number.isFinite(data.totalPages) ? data.totalPages : 1);
+      setTotalJobs(Number.isFinite(data.total) ? data.total : 0);
     } catch (error) {
       console.error("Failed to fetch jobs:", error);
+      setJobs([]);
+      setTotalPages(1);
+      setTotalJobs(0);
     } finally {
       setLoading(false);
     }
