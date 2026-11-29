@@ -1,0 +1,22 @@
+name: TalentBridge static demo QA
+on:
+  push:
+    branches: ['vylino/**', main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: showcase
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: node --check public/app.js
+      - run: npm run build
+      - run: test -f dist/index.html && test -f dist/_redirects && test -f dist/_headers && test -f dist/LICENSE.txt
